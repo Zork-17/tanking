@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://d0ta5fgfb3y3n"]
+
+[ext_resource type="Script" uid="uid://h6ln104nisjo" path="res://addons/virtual_joystick_DX/vjdx_core_script.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://by13savtovqdg" path="res://assets/button_normal.png" id="2_5ysmq"]
+[ext_resource type="Texture2D" uid="uid://1r0tmha27dcu" path="res://assets/button_pressed.png" id="3_6fi6k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h5ow4"]
+radius = 120.0
+
+[node name="HUD" type="CanvasLayer" unique_id=1449522600]
+
+[node name="VirtualJoystick" type="Control" parent="." unique_id=400905281]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 81.0
+offset_top = 67.0
+offset_right = 241.0
+offset_bottom = 227.0
+pivot_offset = Vector2(80, 80)
+mouse_filter = 2
+script = ExtResource("1_ahhtf")
+thumb_radius = 46.0
+auto_hide_on_physical_input = false
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_up"
+action_down = &"move_down"
+use_active_region = false
+"Colors - D-Pad" = null
+"Textures - D-Pad" = null
+Cardinals = null
+Diagonals = null
+metadata/_custom_type_script = "uid://h6ln104nisjo"
+metadata/_edit_use_anchors_ = true
+
+[node name="ShootButton" type="TouchScreenButton" parent="." unique_id=812506466]
+position = Vector2(108, 472)
+texture_normal = ExtResource("2_5ysmq")
+texture_pressed = ExtResource("3_6fi6k")
+shape = SubResource("CircleShape2D_h5ow4")
+action = "shoot"

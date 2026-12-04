@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ckd5jj25yx5x2"]
+
+[ext_resource type="Script" uid="uid://dhccbbkboyjsk" path="res://scripts/tank.gd" id="1_c4xvs"]
+[ext_resource type="PackedScene" uid="uid://i68njjxdikea" path="res://scenes/bullet.tscn" id="2_01nm4"]
+[ext_resource type="Texture2D" uid="uid://b2v3fnwwpyyii" path="res://assets/tank2.png" id="3_01nm4"]
+[ext_resource type="Script" uid="uid://ch0fmaykrc7w5" path="res://scenes/health_bar.gd" id="3_lj6hj"]
+[ext_resource type="Script" uid="uid://de6bwwliduhr2" path="res://scripts/health.gd" id="4_k4vtj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h5ow4"]
+radius = 52.0
+height = 170.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_naq6b"]
+bg_color = Color(0.24780053, 0.24780053, 0.24780053, 0.637)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h5ow4"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="tank" type="CharacterBody2D" unique_id=10004970]
+script = ExtResource("1_c4xvs")
+bullet_scene = ExtResource("2_01nm4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1970858591]
+texture = ExtResource("3_01nm4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=170039150]
+position = Vector2(9, 10)
+shape = SubResource("CapsuleShape2D_h5ow4")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1999987880]
+position = Vector2(8, -104)
+gizmo_extents = 63.4
+
+[node name="Health" type="Node" parent="." unique_id=656153975]
+script = ExtResource("4_k4vtj")
+max_health = 100
+
+[node name="HealthBar" type="Node2D" parent="." unique_id=1169682357]
+z_index = 10
+script = ExtResource("3_lj6hj")
+
+[node name="ProgressBar" type="ProgressBar" parent="HealthBar" unique_id=247598342]
+offset_left = -30.0
+offset_top = -4.0
+offset_right = 30.0
+offset_bottom = 4.0
+theme_override_styles/background = SubResource("StyleBoxFlat_naq6b")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h5ow4")
+show_percentage = false
